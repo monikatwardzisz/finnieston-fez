@@ -2,6 +2,10 @@ import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// Who receives order/booking notifications. Set NOTIFICATION_EMAIL on Render.
+// With Resend's test sender (onboarding@resend.dev) this must be the Resend account's own email.
+const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || "monika.twardzisz@gmail.com";
+
 export async function sendOrderEmail(order: {
   id: number;
   customerName: string;
@@ -30,7 +34,7 @@ export async function sendOrderEmail(order: {
 
   await resend.emails.send({
     from: "onboarding@resend.dev",
-    to: ["monika.twardzisz@gmail.com"],
+    to: NOTIFICATION_EMAIL,
     subject: `New Collection Order #${order.id}`,
     html: `
       <h1>New Collection Order #${order.id}</h1>
@@ -82,7 +86,7 @@ export async function sendBookingEmail(booking: {
 }) {
   await resend.emails.send({
     from: "onboarding@resend.dev",
-    to: "monika.twardzisz@gmail.com",
+    to: NOTIFICATION_EMAIL,
     subject: "New Booking Request — Finnieston Fez",
     html: `
       <h2>New Booking Request</h2>
