@@ -18,3 +18,5 @@ backend/src/generated/
 backend/.agents/
 backend/.claude/
 backend/.windsurf/
+# Neon production credentials
+.env.neon

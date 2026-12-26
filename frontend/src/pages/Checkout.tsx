@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useBasket } from "../context/BasketContext";
 import "./Checkout.css";
+import { API_URL } from "../api";
 
 function Checkout() {
   const { basket, clearBasket } = useBasket();
@@ -19,7 +20,7 @@ function Checkout() {
 
   const placeOrder = async () => {
     try {
-      const response = await fetch("http://localhost:3000/orders", {
+      const response = await fetch(`${API_URL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

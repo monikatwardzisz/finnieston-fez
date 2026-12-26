@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Booking.css";
+import { API_URL } from "../api";
 
 function Booking() {
   const navigate = useNavigate();
@@ -16,7 +17,7 @@ function Booking() {
   const makeBooking = async () => {
     try {
       const response = await fetch(
-        "https://finnieston-fez-1.onrender.com/reservations",
+        `${API_URL}/reservations`,
         {
           method: "POST",
           headers: {

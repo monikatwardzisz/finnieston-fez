@@ -4,7 +4,7 @@ import "./BookingConfirmation.css";
 function BookingConfirmation() {
   const location = useLocation();
 
-  const name = location.state?.name || "there";
+  const name = location.state?.name;
 
   return (
     <main className="booking-confirmation-page">
@@ -13,13 +13,20 @@ function BookingConfirmation() {
 
         <div className="booking-confirmation-icon">✓</div>
 
-        <h1>Booking Confirmed!</h1>
+        <h1>Booking Request Sent!</h1>
 
-        <p className="booking-confirmation-message">Thank you, {name}!</p>
+        <p className="booking-confirmation-message">
+          {name ? `Thank you, ${name}!` : "Thank you!"}
+        </p>
 
         <p>
-          Your table request has been submitted successfully. We will contact
-          you shortly to confirm your booking.
+          Your booking request has been sent successfully. Please note that
+          your table is <strong>not confirmed yet</strong>.
+        </p>
+
+        <p>
+          Our team will review your request and confirm your booking within
+          24 hours by email or phone.
         </p>
 
         <Link to="/" className="booking-confirmation-button">

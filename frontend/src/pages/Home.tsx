@@ -7,7 +7,7 @@ import iconFez from "../assets/icon-fez.png";
 import iconTeapot from "../assets/icon-teapot.png";
 import iconTable from "../assets/icon-table.png";
 import iconTagine from "../assets/icon-tagine.png";
-import finniestonFezLogo from "../assets/finnieston-fez-logo.png";
+import finniestonFezLogo from "../assets/finnieston-fez-logo-cropped.png";
 
 export default function App(): React.ReactElement {
   return (

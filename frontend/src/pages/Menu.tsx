@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import { useBasket } from "../context/BasketContext";
+import { Fragment, useEffect, useState } from "react";
 import "./Menu.css";
+import { API_URL } from "../api";
 
 type MenuItem = {
   id: number;
@@ -10,16 +10,19 @@ type MenuItem = {
   category: string;
 };
 
+// A note shown once at the start of a category, instead of on every item.
+const CATEGORY_NOTES: Record<string, string> = {
+  Paninis: "All our paninis come with cheese and a mayo-based sauce.",
+};
+
 function Menu() {
   const [menu, setMenu] = useState<MenuItem[]>([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const { addToBasket } = useBasket();
-
   useEffect(() => {
-    fetch("https://finnieston-fez.onrender.com/menu")
+    fetch(`${API_URL}/menu`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to load menu");
@@ -96,32 +99,33 @@ function Menu() {
 
       {/* Menu */}
       <section className="menu-grid">
-        {filteredMenu.map((item) => (
-          <article className="menu-card" key={item.id}>
-            <div className="menu-card-top">
-              <h2>{item.name}</h2>
+        {filteredMenu.map((item, index) => {
+          const isFirstInCategory =
+            index === 0 || filteredMenu[index - 1].category !== item.category;
+          const note = isFirstInCategory
+            ? CATEGORY_NOTES[item.category]
+            : undefined;
 
-              <span className="menu-price">£{item.price.toFixed(2)}</span>
-            </div>
+          return (
+            <Fragment key={item.id}>
+              {isFirstInCategory && index > 0 && (
+                <hr className="category-divider" />
+              )}
+              {note &&<p className="category-note">{note}</p>}
+              <article className="menu-card">
+                <div className="menu-card-top">
+                  <h2>{item.name}</h2>
 
-            {item.description && (
-              <p className="menu-description">{item.description}</p>
-            )}
+                  <span className="menu-price">£{item.price.toFixed(2)}</span>
+                </div>
 
-            <button
-              className="add-to-order-button"
-              onClick={() =>
-                addToBasket({
-                  id: item.id,
-                  name: item.name,
-                  price: item.price,
-                })
-              }
-            >
-              Add to order
-            </button>
-          </article>
-        ))}
+                {item.description && (
+                  <p className="menu-description">{item.description}</p>
+                )}
+              </article>
+            </Fragment>
+          );
+        })}
       </section>
     </main>
   );

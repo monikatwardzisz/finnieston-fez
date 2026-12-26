@@ -1,7 +1,11 @@
+/* All rules are scoped to .menu-page so they don't leak onto other pages
+   (Home also uses a .menu-card class). */
+
 .menu-page {
   min-height: 100vh;
   background: #fff8ec;
   padding-bottom: 100px;
+  overflow-x: hidden;
 }
 
 
@@ -9,101 +13,70 @@
    MENU HEADER
 ========================= */
 
-.menu-header {
+.menu-page .menu-header {
   text-align: center;
-
   padding: 100px 20px 60px;
-
   background:
     radial-gradient(circle at 15% 30%, #08a9aa 0 8%, transparent 9%),
     radial-gradient(circle at 85% 20%, #f4c542 0 7%, transparent 8%),
     linear-gradient(135deg, #ffe7c7, #f5a477);
 }
 
-.menu-eyebrow {
+.menu-page .menu-eyebrow {
   color: #d93832;
-
   font-size: 12px;
   font-weight: 700;
-
   letter-spacing: 3px;
+  margin: 0;
 }
 
-.menu-header h1 {
+.menu-page .menu-header h1 {
   font-family: "Playfair Display", serif;
-
-  font-size: clamp(55px, 8vw, 90px);
-
+  font-size: clamp(44px, 8vw, 90px);
   margin: 10px 0 20px;
-
   line-height: 1;
 }
 
-.menu-header p:last-child {
+.menu-page .menu-header p:last-child {
   max-width: 550px;
-
   margin: auto;
-
   font-size: 18px;
-
   line-height: 1.7;
 }
 
 
 /* =========================
    CATEGORY BAR
+   Stays at the top of the page and scrolls away with it (not sticky).
 ========================= */
 
-.category-bar {
+.menu-page .category-bar {
   display: flex;
-
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
-
-  overflow-x: auto;
-
-  padding: 25px 6%;
-
+  padding: 25px max(30px, calc((100% - 1250px) / 2));
   background: white;
-
-  position: sticky;
-  top: 92px;
-
-  z-index: 10;
-
   border-bottom: 1px solid #eee;
 }
 
-.category-button {
+.menu-page .category-button {
   border: none;
-
   background: #f1e8d8;
-
   color: #333;
-
   padding: 11px 18px;
-
   border-radius: 25px;
-
   font-family: "DM Sans", sans-serif;
-
   font-size: 14px;
-
   font-weight: 600;
-
   white-space: nowrap;
-
   cursor: pointer;
-
-  transition: 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.category-button:hover {
-  background: #f5c76b;
-}
-
-.category-button.selected {
+.menu-page .category-button.selected {
   background: #d93832;
-
   color: white;
 }
 
@@ -112,17 +85,12 @@
    MENU GRID
 ========================= */
 
-.menu-grid {
+.menu-page .menu-grid {
   max-width: 1250px;
-
   margin: 55px auto 0;
-
   padding: 0 30px;
-
   display: grid;
-
-  grid-template-columns: repeat(2, 1fr);
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -131,68 +99,58 @@
    MENU CARD
 ========================= */
 
-.menu-card {
+.menu-page .menu-card {
   background: white;
-
   border-radius: 18px;
-
   padding: 27px;
-
-  min-height: 145px;
-
   box-shadow: 0 5px 20px rgba(60, 40, 20, 0.06);
-
   border: 1px solid rgba(0, 0, 0, 0.04);
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.menu-card:hover {
-  transform: translateY(-4px);
-
-  box-shadow: 0 12px 30px rgba(60, 40, 20, 0.1);
-}
-
-.menu-card-top {
+.menu-page .menu-card-top {
   display: flex;
-
   justify-content: space-between;
-
-  align-items: flex-start;
-
-  gap: 20px;
+  align-items: baseline;
+  gap: 16px;
 }
 
-.menu-card h2 {
+.menu-page .menu-card h2 {
   font-family: "Playfair Display", serif;
-
   font-size: 23px;
-
   line-height: 1.2;
-
   margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
-.menu-price {
+.menu-page .menu-price {
   color: #d93832;
-
   font-size: 17px;
-
   font-weight: 700;
-
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.menu-description {
+.menu-page .menu-description {
   color: #666;
-
   font-size: 14px;
-
   line-height: 1.6;
-
   margin: 12px 0 0;
+}
+
+
+/* Hover effects only on devices with a real mouse, so cards don't
+   "stick" lifted after a tap on phones. */
+@media (hover: hover) {
+  .menu-page .category-button:hover:not(.selected) {
+    background: #f5c76b;
+  }
+
+  .menu-page .menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(60, 40, 20, 0.1);
+  }
 }
 
 
@@ -202,48 +160,139 @@
 
 .menu-page-state {
   min-height: 70vh;
-
   display: flex;
-
   justify-content: center;
-
   align-items: center;
-
+  padding: 0 20px;
+  text-align: center;
   font-family: "Playfair Display", serif;
-
   font-size: 30px;
-
   background: #fff8ec;
 }
 
 
 /* =========================
-   MOBILE
+   TABLET
 ========================= */
 
-@media (max-width: 750px) {
+@media (max-width: 900px) {
+  .menu-page .menu-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 700px;
+  }
+}
 
-  .menu-header {
-    padding: 75px 20px 45px;
+
+/* =========================
+   PHONE
+========================= */
+
+@media (max-width: 600px) {
+  .menu-page {
+    padding-bottom: 60px;
   }
 
-  .category-bar {
-    top: 130px;
-
-    padding-left: 20px;
-    padding-right: 20px;
+  .menu-page .menu-header {
+    padding: 60px 20px 40px;
+    background:
+      radial-gradient(circle at 8% 22%, #08a9aa 0 6%, transparent 7%),
+      radial-gradient(circle at 92% 14%, #f4c542 0 5%, transparent 6%),
+      linear-gradient(135deg, #ffe7c7, #f5a477);
   }
 
-  .menu-grid {
-    grid-template-columns: 1fr;
-
-    padding: 0 18px;
-
-    margin-top: 35px;
+  .menu-page .menu-header p:last-child {
+    font-size: 16px;
   }
 
-  .menu-card {
-    padding: 23px;
+  /* One swipeable row of categories instead of many wrapped rows. */
+  .menu-page .category-bar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 16px 18px;
+    scroll-padding: 0 18px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
 
+  .menu-page .category-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu-page .category-button {
+    scroll-snap-align: start;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .menu-page .menu-grid {
+    padding: 0 16px;
+    margin-top: 24px;
+    gap: 14px;
+  }
+
+  .menu-page .menu-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .menu-page .menu-card h2 {
+    font-size: 19px;
+  }
+
+  .menu-page .menu-price {
+    font-size: 16px;
+  }
+
+  .menu-page-state {
+    font-size: 24px;
+  }
+}
+
+
+/* =========================
+   CATEGORY NOTE (e.g. Paninis)
+   Spans the full width of the grid.
+========================= */
+
+.menu-page .category-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 14px 20px;
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-left: 4px solid #d93832;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(60, 40, 20, 0.06);
+  color: #333;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+
+/* =========================
+   CATEGORY DIVIDER
+   Line between categories in the "All" view.
+========================= */
+
+.menu-page .category-divider {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 18px 0;
+  border: none;
+  border-top: 2px solid #ead9bd;
+}
+
+@media (max-width: 600px) {
+  .menu-page .category-note {
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+
+  .menu-page .category-divider {
+    margin: 12px 0;
+  }
 }
