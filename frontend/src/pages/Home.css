@@ -115,6 +115,9 @@ a { color: inherit; text-decoration: none; }
   .navigation { gap: 18px; flex-wrap: wrap; justify-content: center; }
   .navigation > a { font-size: 13px; }
   .hero { flex-direction: column; text-align: center; padding: 70px 6%; }
+  /* Phone: tiles fill the whole hero down to the tile strip (no leftover blue band), flat colour (no fade overlay) */
+  .hero { background-size: cover; background-position: right bottom; }
+  .hero::before { display: none; }
 
   .hero-buttons { justify-content: center; }
   .hero-logo-container { width: 260px; height: 260px; margin-top: 60px; }
